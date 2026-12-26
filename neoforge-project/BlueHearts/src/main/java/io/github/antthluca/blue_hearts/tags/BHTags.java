@@ -8,7 +8,6 @@ import net.minecraft.world.level.block.Block;
 
 public class BHTags {
     public static final TagKey<Block> VALID_BLOCKS_FOR_VITAL_BUSH = BlockTags.create(
-            Identifier.fromNamespaceAndPath(
-                    BlueHearts.MODID,
-                    "valid_blocks_for_vital_bush"));
+        Identifier.fromNamespaceAndPath(
+            BlueHearts.MODID, "valid_blocks_for_vital_bush"));
 }

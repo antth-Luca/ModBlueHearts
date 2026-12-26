@@ -25,12 +25,10 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.level.LevelReader;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
-import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.block.SweetBerryBushBlock;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.gameevent.GameEvent;
-import net.minecraft.world.level.material.PushReaction;
 import net.minecraft.world.level.storage.loot.LootTable;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.shapes.CollisionContext;
@@ -38,16 +36,14 @@ import net.minecraft.world.phys.shapes.VoxelShape;
 import net.neoforged.neoforge.common.CommonHooks;
 import org.jetbrains.annotations.Nullable;
 
+import java.util.List;
+
 public class VitalBushBlock extends SweetBerryBushBlock {
     public static final ResourceKey<LootTable> VITAL_BUSH_HARVEST_LOOT_TABLE = ResourceKey.create(
-            Registries.LOOT_TABLE, Identifier.fromNamespaceAndPath(BlueHearts.MODID, "harvest/vital_bush"));
+            Registries.LOOT_TABLE, Identifier.fromNamespaceAndPath(BlueHearts.MODID, "blocks/vital_bush"));
 
-    public VitalBushBlock(BlockBehaviour.Properties prop) {
-        super(prop
-            .randomTicks()
-            .sound(SoundType.SWEET_BERRY_BUSH)
-            .noCollision()
-            .pushReaction(PushReaction.DESTROY));
+    public VitalBushBlock() {
+        super(BlockBehaviour.Properties.ofFullCopy(Blocks.SWEET_BERRY_BUSH));
     }
 
     @Override
@@ -65,28 +61,26 @@ public class VitalBushBlock extends SweetBerryBushBlock {
     }
 
     @Override
-    protected boolean canSurvive(BlockState state, LevelReader level, BlockPos pos) {
+    public boolean canSurvive(BlockState state, LevelReader level, BlockPos pos) {
         BlockState aboveBlockState = level.getBlockState(pos.above());
         return aboveBlockState.is(BHTags.VALID_BLOCKS_FOR_VITAL_BUSH);
     }
 
     @Override
-    protected void randomTick(BlockState state, ServerLevel level, BlockPos pos, RandomSource random) {
+    public void randomTick(BlockState state, ServerLevel level, BlockPos pos, RandomSource random) {
         int i = state.getValue(AGE);
         if (i < 3
             && level.getRawBrightness(pos.below(), 0) >= 9
-            && CommonHooks.canCropGrow(level, pos, state, random.nextInt(5) == 0)) {
-                BlockState blockState = state.setValue(AGE, i + 1);
-                level.setBlock(pos, blockState, 2);
-                level.gameEvent(GameEvent.BLOCK_CHANGE, pos, GameEvent.Context.of(blockState));
-                CommonHooks.fireCropGrowPost(level, pos, state);
+                && CommonHooks.canCropGrow(level, pos, state, random.nextInt(5) == 0)) {
+                    BlockState blockState = state.setValue(AGE, i + 1);
+                    level.setBlock(pos, blockState, 2);
+                    level.gameEvent(GameEvent.BLOCK_CHANGE, pos, GameEvent.Context.of(blockState));
+                    CommonHooks.fireCropGrowPost(level, pos, state);
         }
     }
 
     @Override
-    protected void entityInside(BlockState state, Level level, BlockPos pos, Entity entity, InsideBlockEffectApplier effectApplier, boolean isPrecise) {
-        return;
-    }
+    protected void entityInside(BlockState state, Level level, BlockPos pos, Entity entity, InsideBlockEffectApplier effectApplier, boolean isPrecise) { return; }
 
     @Override
     protected InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos, Player player, BlockHitResult hitResult) {

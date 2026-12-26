@@ -33,31 +33,31 @@ public class InitFoods {
     // Consumables
     private static final Consumable LAZULI_APPLE_CONSUMABLE = Consumables.defaultFood()
             .onConsume(new ApplyStatusEffectsConsumeEffect(List.of(
-                    new MobEffectInstance(
-                            MobEffects.ABSORPTION, 1800, 1 // Absorção II por 1:30
-                    ),
-                    new MobEffectInstance(
-                            MobEffects.REGENERATION, 200, 1 // Regeneração II por 0:10
-                    ),
-                    new MobEffectInstance(
-                            MobEffects.INSTANT_HEALTH, 1, 2 // Cura III
-                    ),
-                    new MobEffectInstance(
-                            MobEffects.STRENGTH, 1200, 0 // Força por 1:00
-                    ),
-                    new MobEffectInstance(
-                            MobEffects.SPEED, 1200, 0 // Velocidade por 1:00
-                    )
+                new MobEffectInstance(
+                    MobEffects.ABSORPTION, 1800, 1 // Absorção II por 1:30
+                ),
+                new MobEffectInstance(
+                    MobEffects.REGENERATION, 200, 1 // Regeneração II por 0:10
+                ),
+                new MobEffectInstance(
+                    MobEffects.INSTANT_HEALTH, 1, 2 // Cura III
+                ),
+                new MobEffectInstance(
+                    MobEffects.STRENGTH, 1200, 0 // Força por 1:00
+                ),
+                new MobEffectInstance(
+                    MobEffects.SPEED, 1200, 0 // Velocidade por 1:00
+                )
             ))).build();
 
     // Foods
     public static final DeferredItem<BlockItem> VITAL_FRUIT = FOODS.registerSimpleBlockItem(
-            "vital_fruit",
-            InitBlocks.VITAL_BUSH,
-            (props) -> props.food(VITAL_FRUIT_PROP));
+        "vital_fruit",
+        InitBlocks.VITAL_BUSH,
+        (props) -> props.food(VITAL_FRUIT_PROP));
 
     public static final DeferredItem<Item> LAZULI_APPLE = FOODS.registerItem(
-            "lazuli_apple", props -> new Item(props
-                    .food(LAZULI_APPLE_PROP, LAZULI_APPLE_CONSUMABLE)
-                    .rarity(Rarity.RARE)));
+        "lazuli_apple", props -> new Item(props
+                .food(LAZULI_APPLE_PROP)
+                .rarity(Rarity.RARE)));
 }

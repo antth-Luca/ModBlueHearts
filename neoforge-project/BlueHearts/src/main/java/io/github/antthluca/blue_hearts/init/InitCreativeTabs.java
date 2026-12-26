@@ -10,16 +10,16 @@ import net.neoforged.neoforge.registries.DeferredRegister;
 
 public class InitCreativeTabs {
     public static final DeferredRegister<CreativeModeTab> TABS = DeferredRegister.create(
-            Registries.CREATIVE_MODE_TAB, BlueHearts.MODID);
+        Registries.CREATIVE_MODE_TAB, BlueHearts.MODID);
 
-    // Creative Tabs
+    // Tabs
     public static final DeferredHolder<CreativeModeTab, CreativeModeTab> MAIN = TABS.register(
-            "main", () -> CreativeModeTab.builder()
-                    .title(Component.translatable("itemGroup.blue_hearts"))
-                    .icon(() -> new ItemStack(InitItems.VITAL_SAP.get()))
-                    .displayItems((dParams, out) -> {
-                        InitItems.ITEMS.getEntries().forEach(item -> out.accept(item.get()));
-                        InitFoods.FOODS.getEntries().forEach(item -> out.accept(item.get()));
-                    }).build()
+        "main", () -> CreativeModeTab.builder()
+            .title(Component.translatable("itemGroup.blue_hearts"))
+            .icon(() -> new ItemStack(InitItems.VITAL_SAP.get()))
+            .displayItems((dParams, out) -> {
+                InitItems.ITEMS.getEntries().forEach(item -> out.accept(item.get()));
+                InitFoods.FOODS.getEntries().forEach(item -> out.accept(item.get()));
+            }).build()
     );
 }

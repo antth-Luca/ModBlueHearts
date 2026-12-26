@@ -5,7 +5,6 @@ import com.mojang.brigadier.arguments.IntegerArgumentType;
 import com.mojang.brigadier.context.CommandContext;
 import io.github.antthluca.blue_hearts.BlueHearts;
 import io.github.antthluca.blue_hearts.handlers.AttachmentsHandler;
-import io.github.antthluca.blue_hearts.init.InitAttachmentTypes;
 import io.github.antthluca.blue_hearts.serializers.custom.BlueBloodData;
 import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.commands.Commands;
@@ -72,10 +71,10 @@ public class BHCommands {
 
             targetPlayers.forEach(target -> {
                 AttachmentsHandler.setAndSyncBlueBlood(
-                        target,
-                        target.getData(InitAttachmentTypes.PLAYER_BLUE_BLOOD)
-                                .addMaxBlueBlood(adjustedHearts)
-                                .addBlueBlood(adjustedHearts)
+                    target,
+                    AttachmentsHandler.getBlueBlood(target)
+                            .addMaxBlueBlood(adjustedHearts)
+                            .addBlueBlood(adjustedHearts)
                 );
 
                 source.sendSuccess(
@@ -113,10 +112,10 @@ public class BHCommands {
 
             targetPlayers.forEach(target -> {
                 AttachmentsHandler.setAndSyncBlueBlood(
-                        target,
-                        target.getData(InitAttachmentTypes.PLAYER_BLUE_BLOOD)
-                                .subMaxBlueBlood(adjustedHearts)
-                                .subBlueBlood(adjustedHearts)
+                    target,
+                    AttachmentsHandler.getBlueBlood(target)
+                            .subMaxBlueBlood(adjustedHearts)
+                            .subBlueBlood(adjustedHearts)
                 );
 
                 source.sendSuccess(
@@ -153,8 +152,8 @@ public class BHCommands {
 
             targetPlayers.forEach(target -> {
                 AttachmentsHandler.setAndSyncBlueBlood(
-                        target,
-                        new BlueBloodData(adjustedHearts, adjustedHearts)
+                    target,
+                    new BlueBloodData(adjustedHearts, adjustedHearts)
                 );
 
                 source.sendSuccess(

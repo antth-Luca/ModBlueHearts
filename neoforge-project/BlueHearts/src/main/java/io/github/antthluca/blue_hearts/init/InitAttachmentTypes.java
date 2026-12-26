@@ -1,11 +1,8 @@
 package io.github.antthluca.blue_hearts.init;
 
-import com.mojang.serialization.Codec;
 import io.github.antthluca.blue_hearts.BlueHearts;
 import io.github.antthluca.blue_hearts.serializers.custom.BlueBloodData;
-import net.minecraft.core.registries.Registries;
 import net.neoforged.neoforge.attachment.AttachmentType;
-import net.neoforged.neoforge.registries.DeferredHolder;
 import net.neoforged.neoforge.registries.DeferredRegister;
 import net.neoforged.neoforge.registries.NeoForgeRegistries;
 

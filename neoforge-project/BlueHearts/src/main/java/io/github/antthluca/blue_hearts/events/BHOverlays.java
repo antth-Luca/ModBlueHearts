@@ -14,31 +14,33 @@ import net.neoforged.neoforge.client.event.RegisterGuiLayersEvent;
 import net.neoforged.neoforge.client.event.RenderGuiLayerEvent;
 import net.neoforged.neoforge.client.gui.VanillaGuiLayers;
 
-@EventBusSubscriber(modid = BlueHearts.MODID, value = Dist.CLIENT)
 public class BHOverlays {
-    @SubscribeEvent
-    public static void registerGuiOverlays(RegisterGuiLayersEvent event) {
-        event.registerBelow(
+    @EventBusSubscriber(modid = BlueHearts.MODID, value = Dist.CLIENT)
+    public static class Registry {
+        @SubscribeEvent
+        public static void registerGuiOverlays(RegisterGuiLayersEvent event) {
+            event.registerBelow(
                 VanillaGuiLayers.ARMOR_LEVEL,
-                Identifier.fromNamespaceAndPath(
-                    BlueHearts.MODID,
-                    "blue_blood_overlay"
-                ),
+                Identifier.fromNamespaceAndPath(BlueHearts.MODID, "blue_blood"),
                 BlueBloodHUDOverlay::render
-        );
+            );
+        }
     }
 
-    @SubscribeEvent
-    public static void onRenderGuiOverlay(RenderGuiLayerEvent.Pre event) {
-        Minecraft mc = Minecraft.getInstance();
-        Player player = mc.player;
-        if (player == null) return;
+    @EventBusSubscriber(modid = BlueHearts.MODID, value = Dist.CLIENT)
+    public static class Render {
+        @SubscribeEvent
+        public static void onRenderGuiOverlay(RenderGuiLayerEvent.Pre event) {
+            Minecraft mc = Minecraft.getInstance();
+            Player player = mc.player;
+            if (player == null) return;
 
-        if ((
-            event.getName().equals(VanillaGuiLayers.FOOD_LEVEL)
-            || event.getName().equals(VanillaGuiLayers.PLAYER_HEALTH)
-        ) && CurioItemsHandler.hasCurio(player, InitItems.HEART_MARBLEMAROON.get())) {
+            if ((
+                event.getName().equals(VanillaGuiLayers.FOOD_LEVEL)
+                || event.getName().equals(VanillaGuiLayers.PLAYER_HEALTH)
+            ) && CurioItemsHandler.hasCurio(player, InitItems.HEART_MARBLEMAROON.get())) {
                 event.setCanceled(true);
+            }
         }
     }
 }

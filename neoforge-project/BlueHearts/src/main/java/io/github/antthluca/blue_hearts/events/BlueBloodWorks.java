@@ -4,7 +4,6 @@ import io.github.antthluca.blue_hearts.BlueHearts;
 import io.github.antthluca.blue_hearts.handlers.AttachmentsHandler;
 import io.github.antthluca.blue_hearts.handlers.CombatHandler;
 import io.github.antthluca.blue_hearts.handlers.CurioItemsHandler;
-import io.github.antthluca.blue_hearts.init.InitAttachmentTypes;
 import io.github.antthluca.blue_hearts.init.InitItems;
 import io.github.antthluca.blue_hearts.items.relics.custom.PetrifiedBlueBlood;
 import io.github.antthluca.blue_hearts.serializers.custom.BlueBloodData;
@@ -36,81 +35,70 @@ public class BlueBloodWorks {
 
     @SubscribeEvent
     public static void onPlayerHurted(LivingIncomingDamageEvent event) {
-        if (event.getEntity() instanceof Player player) {
-            if (player.level().isClientSide()) return;
+        if (!(event.getEntity() instanceof Player player)) return;
+        if (player.level().isClientSide()) return;
 
-            BlueBloodData currentData = player.getData(InitAttachmentTypes.PLAYER_BLUE_BLOOD);
+        BlueBloodData currentData = AttachmentsHandler.getBlueBlood(player);
 
-            if (currentData.hasRemaining()) {
+        if (!currentData.hasRemaining()) return;
 
-                // Damage
-                float rawDamage = event.getAmount();
-                float adjustedDamage = rawDamage;
-                // Petrified Blue Blood
-                if (CurioItemsHandler.hasCurio(player, InitItems.PETRIFIED_BLUE_BLOOD.get())) {
-                    adjustedDamage = CombatHandler.getDamageAfterPureAbsorb(
-                            rawDamage,
-                            PetrifiedBlueBlood.ARMOR,
-                            PetrifiedBlueBlood.TOUGHNESS_ARMOR
-                    );
-                }
+        final float rawDamage = event.getAmount();
 
-                float currentBlueBlood = currentData.getBlueBlood();
-                DamageSource source = event.getSource();
+        // Petrified Blue Blood
+        final float adjustedDamage = CurioItemsHandler.hasCurio(player, InitItems.PETRIFIED_BLUE_BLOOD.get())
+                ? CombatHandler.getDamageAfterPureAbsorb(
+                rawDamage,
+                PetrifiedBlueBlood.ARMOR,
+                PetrifiedBlueBlood.TOUGHNESS_ARMOR)
+                : rawDamage;
 
-                if (adjustedDamage < currentBlueBlood) {
-                    AttachmentsHandler.setAndSyncBlueBlood(
-                            player,
-                            currentData.subBlueBlood(adjustedDamage)
-                    );
-                    event.setCanceled(true);
-                } else {
-                    AttachmentsHandler.setAndSyncBlueBlood(
-                            player,
-                            currentData.setBlueBlood(0)
-                    );
+        final float currentBlueBlood = currentData.getBlueBlood();
+        final DamageSource source = event.getSource();
 
-                    // Heart of Marblemaroon
-                    if (CurioItemsHandler.hasCurio(player, InitItems.HEART_MARBLEMAROON.get())) {
-                        player.hurt(source, Float.MAX_VALUE);
-                        CurioItemsHandler.removeCurio(player, InitItems.HEART_MARBLEMAROON.get());
-                        event.setCanceled(true);
-                        return;
-                    } else if (adjustedDamage == currentBlueBlood) {
-                        event.setCanceled(true);
-                    } else {
-                        event.setAmount(adjustedDamage - currentBlueBlood);
-                    }
-                }
+        if (adjustedDamage < currentBlueBlood) {
+            AttachmentsHandler.setAndSyncBlueBlood(player, currentData.subBlueBlood(adjustedDamage));
+            event.setCanceled(true);
+        } else {
+            AttachmentsHandler.setAndSyncBlueBlood(player, currentData.setBlueBlood(0));
 
-                // Sound
-                SoundEvent hurtSound = source.type().effects().sound();
-
-                if (hurtSound != null) {
-                    Level playerLevel = player.level();
-                    playerLevel.playSound(
-                            null,
-                            player.getX(), player.getY(), player.getZ(),
-                            hurtSound,
-                            player.getSoundSource(),
-                            1.0F,
-                            (playerLevel.getRandom().nextFloat()
-                                    - playerLevel.getRandom().nextFloat()) * 0.2F + 1.0F
-                    );
-                }
+            // Heart of Marblemaroon
+            if (CurioItemsHandler.hasCurio(player, InitItems.HEART_MARBLEMAROON.get())) {
+                player.hurt(source, Float.MAX_VALUE);
+                CurioItemsHandler.removeCurio(player, InitItems.HEART_MARBLEMAROON.get());
+                event.setCanceled(true);
+                return;
+            } else if (adjustedDamage == currentBlueBlood) {
+                event.setCanceled(true);
+            } else {
+                event.setAmount(adjustedDamage - currentBlueBlood);
             }
+        }
+
+        // Sound
+        SoundEvent hurtSound = source.type().effects().sound();
+        if (hurtSound != null) {
+            Level level = player.level();
+            level.playSound(
+                    null,
+                    player.getX(), player.getY(), player.getZ(),
+                    hurtSound,
+                    player.getSoundSource(),
+                    1.0F,
+                    (level.getRandom().nextFloat() - level.getRandom().nextFloat()) * 0.2F + 1.0F
+            );
         }
     }
 
     @SubscribeEvent
     public static void onPlayersWakeUp(SleepFinishedTimeEvent event) {
         if (event.getLevel() instanceof ServerLevel serverLevel) {
-            serverLevel.players().forEach((serverPlayer) -> {
-                BlueBloodData currentData = serverPlayer.getData(InitAttachmentTypes.PLAYER_BLUE_BLOOD);
-                BlueBloodData newData = currentData.setBlueBlood(currentData.getMaxBlueBlood());
+            serverLevel.players().forEach(serverPlayer -> {
+                BlueBloodData currentData = AttachmentsHandler.getBlueBlood(serverPlayer);
 
-                serverPlayer.setData(InitAttachmentTypes.PLAYER_BLUE_BLOOD, newData);
-                AttachmentsHandler.syncBlueBlood(serverPlayer);
+                AttachmentsHandler.setAndSyncBlueBlood(
+                    serverPlayer,
+                    currentData.setBlueBlood(currentData.getMaxBlueBlood())
+                );
             });
         }
     }
@@ -120,8 +108,8 @@ public class BlueBloodWorks {
         if (event.getEntity() instanceof Player player && !player.level().isClientSide()) {
             MobEffectInstance effectIntance = event.getEffectInstance();
 
-            if (effectIntance.getEffect().is(MobEffects.ABSORPTION)) {
-                BlueBloodData currentData = player.getData(InitAttachmentTypes.PLAYER_BLUE_BLOOD);
+            if (effectIntance.getEffect().equals(MobEffects.ABSORPTION)) {
+                BlueBloodData currentData = AttachmentsHandler.getBlueBlood(player);
                 if (currentData.isMaximum()) return;
 
                 float yellowHearts = (4 * (1 + effectIntance.getAmplifier())) / 2.0F;
@@ -131,13 +119,13 @@ public class BlueBloodWorks {
                 if (currentBlueBlood + yellowHearts > maxBlueBlood) {
                     player.setAbsorptionAmount((yellowHearts - (maxBlueBlood - currentBlueBlood)) / 2);
                     AttachmentsHandler.setAndSyncBlueBlood(
-                            player,
-                            currentData.setBlueBlood(maxBlueBlood)
+                        player,
+                        currentData.setBlueBlood(maxBlueBlood)
                     );
                 } else {
                     AttachmentsHandler.setAndSyncBlueBlood(
-                            player,
-                            currentData.addBlueBlood(yellowHearts)
+                        player,
+                        currentData.addBlueBlood(yellowHearts)
                     );
                 }
                 event.setResult(MobEffectEvent.Applicable.Result.DO_NOT_APPLY);

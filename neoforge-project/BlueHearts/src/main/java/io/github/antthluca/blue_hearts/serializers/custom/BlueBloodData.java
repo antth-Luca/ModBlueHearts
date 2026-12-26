@@ -15,10 +15,10 @@ public record BlueBloodData(float current, float current_max) {
     public static final int MIN_BLUE_BLOOD = 0;
 
     public static final MapCodec<BlueBloodData> MAP_CODEC = RecordCodecBuilder.mapCodec(instance ->
-        instance.group(
-                Codec.FLOAT.fieldOf("current").forGetter(BlueBloodData::current),
-                Codec.FLOAT.fieldOf("current_max").forGetter(BlueBloodData::current_max)
-        ).apply(instance, BlueBloodData::new)
+            instance.group(
+                    Codec.FLOAT.fieldOf("current").forGetter(BlueBloodData::current),
+                    Codec.FLOAT.fieldOf("current_max").forGetter(BlueBloodData::current_max)
+            ).apply(instance, BlueBloodData::new)
     );
 
     public static final StreamCodec<ByteBuf, BlueBloodData> STREAM_CODEC = StreamCodec.composite(

@@ -15,8 +15,8 @@ public class BHRelicsWorks {
     @SubscribeEvent
     public static void onPlayerHeal(LivingHealEvent event) {
         if (event.getEntity() instanceof Player player
-                && CurioItemsHandler.hasCurio(player, InitItems.HEART_MARBLEMAROON.get())) {
-            event.setAmount(0);
+            && CurioItemsHandler.hasCurio(player, InitItems.HEART_MARBLEMAROON.get())) {
+                event.setAmount(0);
         }
     }
 
@@ -27,9 +27,9 @@ public class BHRelicsWorks {
                 Holder<MobEffect> effect = event.getEffectInstance().getEffect();
 
                 if (effect.is(MobEffects.REGENERATION)
-                        || effect.is(MobEffects.SATURATION)
-                        || effect.is(MobEffects.HUNGER)) {
-                    event.setResult(MobEffectEvent.Applicable.Result.DO_NOT_APPLY);
+                    || effect.is(MobEffects.SATURATION)
+                    || effect.is(MobEffects.HUNGER)) {
+                        event.setResult(MobEffectEvent.Applicable.Result.DO_NOT_APPLY);
                 }
             }
         }
