@@ -2,10 +2,7 @@ package io.github.antthluca.blue_hearts.datagen;
 
 import io.github.antthluca.blue_hearts.BlueHearts;
 import io.github.antthluca.blue_hearts.api.LanguagesProvider;
-import io.github.antthluca.blue_hearts.init.InitBlocks;
-import io.github.antthluca.blue_hearts.init.InitMobEffects;
-import io.github.antthluca.blue_hearts.init.InitFoods;
-import io.github.antthluca.blue_hearts.init.InitItems;
+import io.github.antthluca.blue_hearts.init.*;
 import net.minecraft.data.PackOutput;
 import net.minecraft.world.item.Item;
 
@@ -52,6 +49,7 @@ public class BHLanguageProvider extends LanguagesProvider {
         addItemAbilities(InitItems.HEART_MARBLEMAROON.get(), new String[]{"Replace the red hearts with blue hearts.", "Substitui corações vermelhos por corações azuis."});
         addItem(InitItems.MYST_BLUE_GEM.get(), "Mysterious Blue Gem", "Jóia Azul Misteriosa");
         addItemLore(InitItems.MYST_BLUE_GEM.get(), "The effect of this jewel is not pleasant, but its product is restorative. Use §6Right Click§r.", "O efeito dessa jóia não é agradável, mas seu produto é restaurador. Use §6Clique Direito§r.");
+        addItem(InitItems.AZALEEPER_SPAWN_EGG.get(), "Azaleeper Spawn Egg", "Ovo Gerador de Azaleeper");
         addItem(InitFoods.VITAL_FRUIT.get(), "Vital Fruit", "Fruto Vital");
         addItem(InitFoods.LAZULI_APPLE.get(), "Lazuli Apple", "Maçã Lazulada");
 
@@ -60,6 +58,8 @@ public class BHLanguageProvider extends LanguagesProvider {
         addMobEffect(InitMobEffects.BLUE_BLOOD.get(), "Blue Blood Effect", "Efeito de Sangue Azul");
         addMobEffect(InitMobEffects.ORANGE_ANTIDOTE.get(), "Orange Antidote Effect", "Efeito de Antídoto Laranja");
         addMobEffect(InitMobEffects.CRYING_CHARM.get(), "Crying Charm", "Encanto Chorão");
+
+        addEntity(InitEntityTypes.AZALEEPER.get(), "Azaleeper", "Azaleeper");
     }
 
     protected void addItemLore(Item key, String... lores) {

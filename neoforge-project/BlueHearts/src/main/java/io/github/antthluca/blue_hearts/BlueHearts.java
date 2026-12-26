@@ -15,6 +15,7 @@ public class BlueHearts {
         // Init
         InitAttachmentTypes.TYPES.register(bus);
         InitMobEffects.MOB_EFFECTS.register(bus);
+        InitEntityTypes.ENTITIES.register(bus);
         InitFoods.FOODS.register(bus);
         InitItems.ITEMS.register(bus);
         InitBlocks.BLOCKS.register(bus);

@@ -3,6 +3,7 @@ package io.github.antthluca.blue_hearts.datagen;
 import io.github.antthluca.blue_hearts.BlueHearts;
 import io.github.antthluca.blue_hearts.blocks.custom.VitalBushBlock;
 import io.github.antthluca.blue_hearts.init.InitBlocks;
+import io.github.antthluca.blue_hearts.init.InitEntityTypes;
 import io.github.antthluca.blue_hearts.tags.BHTags;
 import net.minecraft.core.*;
 import net.minecraft.core.registries.Registries;
@@ -10,8 +11,10 @@ import net.minecraft.data.PackOutput;
 import net.minecraft.data.worldgen.BootstrapContext;
 import net.minecraft.resources.Identifier;
 import net.minecraft.resources.ResourceKey;
+import net.minecraft.util.random.Weighted;
 import net.minecraft.util.random.WeightedList;
 import net.minecraft.world.level.biome.Biomes;
+import net.minecraft.world.level.biome.MobSpawnSettings;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.levelgen.GenerationStep;
@@ -41,19 +44,21 @@ public class BHWorldGenProvider extends DatapackBuiltinEntriesProvider {
         BlueHearts.MODID, "vital_bush");
     public static final ResourceKey<ConfiguredFeature<?, ?>> VITAL_BUSH_CONFIGURED =
             ResourceKey.create(
-                    Registries.CONFIGURED_FEATURE,
-                    vitalBushKey
-    );
+                Registries.CONFIGURED_FEATURE,
+                vitalBushKey);
     public static final ResourceKey<PlacedFeature> VITAL_BUSH_PLACED =
             ResourceKey.create(
-                    Registries.PLACED_FEATURE,
-                    vitalBushKey
-    );
+                Registries.PLACED_FEATURE,
+                vitalBushKey);
     public static final ResourceKey<BiomeModifier> VITAL_BUSH_BIOME_MODIFIER =
             ResourceKey.create(
-                    NeoForgeRegistries.Keys.BIOME_MODIFIERS,
-                    vitalBushKey
-    );
+                NeoForgeRegistries.Keys.BIOME_MODIFIERS,
+                vitalBushKey);
+    public static final ResourceKey<BiomeModifier> AZALEEPER_SPAWNS =
+            ResourceKey.create(
+                NeoForgeRegistries.Keys.BIOME_MODIFIERS,
+                Identifier.fromNamespaceAndPath(BlueHearts.MODID, "azaleeper_spawns")
+            );
 
     public BHWorldGenProvider(PackOutput out, CompletableFuture<HolderLookup.Provider> registries) {
         super(out, registries, BUILDER, Set.of(BlueHearts.MODID));
@@ -113,6 +118,14 @@ public class BHWorldGenProvider extends DatapackBuiltinEntriesProvider {
             HolderSet.direct(biomes.getOrThrow(Biomes.LUSH_CAVES)),
             HolderSet.direct(placedFeatures.getOrThrow(VITAL_BUSH_PLACED)),
             GenerationStep.Decoration.VEGETAL_DECORATION
+        ));
+
+        ctx.register(AZALEEPER_SPAWNS, BiomeModifiers.AddSpawnsBiomeModifier.singleSpawn(
+            HolderSet.direct(biomes.getOrThrow(Biomes.LUSH_CAVES)),
+            new Weighted<>(new MobSpawnSettings.SpawnerData(
+                    InitEntityTypes.AZALEEPER.get(),
+                    1, 2
+            ), 40)
         ));
     }
 }

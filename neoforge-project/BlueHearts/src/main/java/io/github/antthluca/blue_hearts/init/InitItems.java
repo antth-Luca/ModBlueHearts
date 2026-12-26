@@ -8,6 +8,7 @@ import io.github.antthluca.blue_hearts.items.relics.custom.CryingCharm;
 import io.github.antthluca.blue_hearts.items.relics.custom.HeartMarblemaroon;
 import io.github.antthluca.blue_hearts.items.relics.custom.PetrifiedBlueBlood;
 import net.minecraft.world.item.Item;
+import net.minecraft.world.item.SpawnEggItem;
 import net.neoforged.neoforge.registries.DeferredItem;
 import net.neoforged.neoforge.registries.DeferredRegister;
 
@@ -40,4 +41,10 @@ public class InitItems {
 
     public static final DeferredItem<Item> ORANGE_ANTIDOTE_POTION = ITEMS.registerItem(
         "orange_antidote_potion", OrangeAntidotePotion::new);
+
+    // Spawn Eggs
+    public static final DeferredItem<SpawnEggItem> AZALEEPER_SPAWN_EGG = ITEMS.registerItem(
+        "azaleeper_spawn_egg",
+        SpawnEggItem::new,
+        props -> props.spawnEgg(InitEntityTypes.AZALEEPER.get()));
 }

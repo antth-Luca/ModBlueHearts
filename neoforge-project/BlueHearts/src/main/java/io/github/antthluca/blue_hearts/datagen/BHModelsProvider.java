@@ -35,6 +35,7 @@ public class BHModelsProvider extends ModelProvider {
         itemModels.generateFlatItem(InitItems.HEART_MARBLEMAROON.get(), ModelTemplates.FLAT_ITEM);
         itemModels.generateFlatItem(InitItems.BLUE_BLOOD_POTION.get(), ModelTemplates.FLAT_ITEM);
         itemModels.generateFlatItem(InitItems.ORANGE_ANTIDOTE_POTION.get(), ModelTemplates.FLAT_ITEM);
+        itemModels.generateFlatItem(InitItems.AZALEEPER_SPAWN_EGG.get(), ModelTemplates.FLAT_ITEM);
         itemModels.generateFlatItem(InitFoods.LAZULI_APPLE.get(), ModelTemplates.FLAT_ITEM);
         // Vital Fruit is already treated as a BlockItem
     }

@@ -5,6 +5,7 @@ import net.minecraft.data.CachedOutput;
 import net.minecraft.data.DataProvider;
 import net.minecraft.data.PackOutput;
 import net.minecraft.world.effect.MobEffect;
+import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.level.block.Block;
 
@@ -87,6 +88,8 @@ public abstract class LanguagesProvider implements DataProvider{
     protected void addMobEffect(MobEffect key, String... names) {
         add(key.getDescriptionId(), names);
     }
+
+    protected void addEntity(EntityType<?> key, String... names) {add(key.getDescriptionId(), names);}
 
     protected void add(String key, String... values) {
         if (values.length < this.locales.size())

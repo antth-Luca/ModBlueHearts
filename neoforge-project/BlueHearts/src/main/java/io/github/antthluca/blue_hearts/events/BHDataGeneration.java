@@ -12,6 +12,7 @@ public class BHDataGeneration {
     public static void gatherClientData(GatherDataEvent.Client event) {
         event.createProvider(BHBlockTagsProvider::new);
         event.createProvider(BHItemTagsProvider::new);
+        event.createProvider(BHEntityTagsProvider::new);
         event.createProvider(BHAdvancementsProvider::new);
         event.createProvider(BHWorldGenProvider::new);
         event.createProvider(BHLootTableProvider::new);
