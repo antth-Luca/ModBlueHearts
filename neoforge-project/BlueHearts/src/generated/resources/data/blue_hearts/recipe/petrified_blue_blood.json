@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "blue_hearts:blue_blood_potion",
+    "minecraft:diamond",
+    "minecraft:bone_block"
+  ],
+  "result": {
+    "id": "blue_hearts:petrified_blue_blood"
+  }
+}

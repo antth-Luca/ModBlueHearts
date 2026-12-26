@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "E": "blue_hearts:blue_eye",
+    "G": "minecraft:gold_ingot",
+    "R": "minecraft:rotten_flesh"
+  },
+  "pattern": [
+    " GR",
+    "GEG",
+    "RG "
+  ],
+  "result": {
+    "id": "blue_hearts:myst_blue_gem"
+  }
+}

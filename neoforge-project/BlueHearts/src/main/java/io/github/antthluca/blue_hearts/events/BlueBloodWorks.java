@@ -47,10 +47,10 @@ public class BlueBloodWorks {
         // Petrified Blue Blood
         final float adjustedDamage = CurioItemsHandler.hasCurio(player, InitItems.PETRIFIED_BLUE_BLOOD.get())
                 ? CombatHandler.getDamageAfterPureAbsorb(
-                rawDamage,
-                PetrifiedBlueBlood.ARMOR,
-                PetrifiedBlueBlood.TOUGHNESS_ARMOR)
-                : rawDamage;
+                    rawDamage,
+                    PetrifiedBlueBlood.ARMOR,
+                    PetrifiedBlueBlood.TOUGHNESS_ARMOR
+                ) : rawDamage;
 
         final float currentBlueBlood = current.getBlueBlood();
         final DamageSource source = event.getSource();

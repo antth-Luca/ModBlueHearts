@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "blue_hearts:vital_fruit",
+    "blue_hearts:vital_fruit"
+  ],
+  "result": {
+    "id": "blue_hearts:vital_sap"
+  }
+}

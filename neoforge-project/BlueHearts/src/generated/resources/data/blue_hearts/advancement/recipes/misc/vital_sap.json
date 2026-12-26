@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_the_recipe": {
+      "conditions": {
+        "recipe": "blue_hearts:vital_sap"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    },
+    "has_vital_fruit": {
+      "conditions": {
+        "items": [
+          {
+            "items": "blue_hearts:vital_fruit"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_vital_fruit"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "blue_hearts:vital_sap"
+    ]
+  }
+}

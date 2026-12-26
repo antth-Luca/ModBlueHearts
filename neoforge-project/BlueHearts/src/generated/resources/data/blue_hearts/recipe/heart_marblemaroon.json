@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "B": "blue_hearts:blue_blood_potion",
+    "D": "minecraft:diamond_block",
+    "O": "blue_hearts:orange_antidote_potion",
+    "Q": "minecraft:quartz",
+    "R": "minecraft:red_dye"
+  },
+  "pattern": [
+    "R R",
+    "BDO",
+    " Q "
+  ],
+  "result": {
+    "id": "blue_hearts:heart_marblemaroon"
+  }
+}

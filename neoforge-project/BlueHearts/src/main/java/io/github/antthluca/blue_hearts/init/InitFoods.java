@@ -58,6 +58,6 @@ public class InitFoods {
 
     public static final DeferredItem<Item> LAZULI_APPLE = FOODS.registerItem(
         "lazuli_apple", props -> new Item(props
-                .food(LAZULI_APPLE_PROP)
+                .food(LAZULI_APPLE_PROP, LAZULI_APPLE_CONSUMABLE)
                 .rarity(Rarity.RARE)));
 }

@@ -7,6 +7,7 @@ import net.minecraft.client.DeltaTracker;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.Gui;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.renderer.RenderPipelines;
 import net.minecraft.resources.Identifier;
 import net.minecraft.util.Mth;
 import net.minecraft.world.entity.player.Player;
@@ -60,7 +61,7 @@ public class BlueBloodHUDOverlay {
             int heartX = x + (c % 10) * 8;
             int heartY = y - (c / 10) * 10;
 
-            gui.blit(texture, heartX, heartY, 0, 0, 9, 9, 9, 9);
+            gui.blit(RenderPipelines.GUI_TEXTURED, texture, heartX, heartY, 0, 0, 9, 9, 9, 9);
         }
 
         guiObj.leftHeight += blueHeartsRows * 10;
