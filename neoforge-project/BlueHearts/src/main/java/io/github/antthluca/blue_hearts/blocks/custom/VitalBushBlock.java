@@ -24,7 +24,6 @@ import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.LevelReader;
 import net.minecraft.world.level.block.Block;
-import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.SweetBerryBushBlock;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.block.state.BlockState;
@@ -40,8 +39,8 @@ public class VitalBushBlock extends SweetBerryBushBlock {
     public static final ResourceKey<LootTable> VITAL_BUSH_HARVEST_LOOT_TABLE = ResourceKey.create(
             Registries.LOOT_TABLE, Identifier.fromNamespaceAndPath(BlueHearts.MODID, "blocks/vital_bush"));
 
-    public VitalBushBlock(BlockBehaviour.Properties prop) {
-        super(prop.ofFullCopy(Blocks.SWEET_BERRY_BUSH));
+    public VitalBushBlock(BlockBehaviour.Properties props) {
+        super(props);
     }
 
     @Override
