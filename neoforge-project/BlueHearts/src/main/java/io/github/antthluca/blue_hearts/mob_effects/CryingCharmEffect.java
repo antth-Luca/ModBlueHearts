@@ -32,7 +32,7 @@ public class CryingCharmEffect extends MobEffect {
                 }
 
                 // Remove effect
-                player.removeEffect(InitMobEffects.CRYING_CHARM.get());
+                player.removeEffect(InitMobEffects.CRYING_CHARM);
             }
         }
 

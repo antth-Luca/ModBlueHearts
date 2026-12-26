@@ -36,14 +36,12 @@ import net.minecraft.world.phys.shapes.VoxelShape;
 import net.neoforged.neoforge.common.CommonHooks;
 import org.jetbrains.annotations.Nullable;
 
-import java.util.List;
-
 public class VitalBushBlock extends SweetBerryBushBlock {
     public static final ResourceKey<LootTable> VITAL_BUSH_HARVEST_LOOT_TABLE = ResourceKey.create(
             Registries.LOOT_TABLE, Identifier.fromNamespaceAndPath(BlueHearts.MODID, "blocks/vital_bush"));
 
-    public VitalBushBlock() {
-        super(BlockBehaviour.Properties.ofFullCopy(Blocks.SWEET_BERRY_BUSH));
+    public VitalBushBlock(BlockBehaviour.Properties prop) {
+        super(prop.ofFullCopy(Blocks.SWEET_BERRY_BUSH));
     }
 
     @Override

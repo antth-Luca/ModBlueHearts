@@ -38,9 +38,9 @@ public class BlueBloodWorks {
         if (!(event.getEntity() instanceof Player player)) return;
         if (player.level().isClientSide()) return;
 
-        BlueBloodData currentData = AttachmentsHandler.getBlueBlood(player);
+        BlueBloodData current = AttachmentsHandler.getBlueBlood(player);
 
-        if (!currentData.hasRemaining()) return;
+        if (!current.hasRemaining()) return;
 
         final float rawDamage = event.getAmount();
 
@@ -52,14 +52,14 @@ public class BlueBloodWorks {
                 PetrifiedBlueBlood.TOUGHNESS_ARMOR)
                 : rawDamage;
 
-        final float currentBlueBlood = currentData.getBlueBlood();
+        final float currentBlueBlood = current.getBlueBlood();
         final DamageSource source = event.getSource();
 
         if (adjustedDamage < currentBlueBlood) {
-            AttachmentsHandler.setAndSyncBlueBlood(player, currentData.subBlueBlood(adjustedDamage));
+            AttachmentsHandler.setAndSyncBlueBlood(player, current.subBlueBlood(adjustedDamage));
             event.setCanceled(true);
         } else {
-            AttachmentsHandler.setAndSyncBlueBlood(player, currentData.setBlueBlood(0));
+            AttachmentsHandler.setAndSyncBlueBlood(player, current.setBlueBlood(0));
 
             // Heart of Marblemaroon
             if (CurioItemsHandler.hasCurio(player, InitItems.HEART_MARBLEMAROON.get())) {
@@ -93,11 +93,11 @@ public class BlueBloodWorks {
     public static void onPlayersWakeUp(SleepFinishedTimeEvent event) {
         if (event.getLevel() instanceof ServerLevel serverLevel) {
             serverLevel.players().forEach(serverPlayer -> {
-                BlueBloodData currentData = AttachmentsHandler.getBlueBlood(serverPlayer);
+                BlueBloodData current = AttachmentsHandler.getBlueBlood(serverPlayer);
 
                 AttachmentsHandler.setAndSyncBlueBlood(
                     serverPlayer,
-                    currentData.setBlueBlood(currentData.getMaxBlueBlood())
+                    current.setBlueBlood(current.getMaxBlueBlood())
                 );
             });
         }
@@ -109,23 +109,23 @@ public class BlueBloodWorks {
             MobEffectInstance effectIntance = event.getEffectInstance();
 
             if (effectIntance.getEffect().equals(MobEffects.ABSORPTION)) {
-                BlueBloodData currentData = AttachmentsHandler.getBlueBlood(player);
-                if (currentData.isMaximum()) return;
+                BlueBloodData current = AttachmentsHandler.getBlueBlood(player);
+                if (current.isMaximum()) return;
 
                 float yellowHearts = (4 * (1 + effectIntance.getAmplifier())) / 2.0F;
-                float currentBlueBlood = currentData.getBlueBlood();
-                float maxBlueBlood = currentData.getMaxBlueBlood();
+                float currentBlueBlood = current.getBlueBlood();
+                float maxBlueBlood = current.getMaxBlueBlood();
 
                 if (currentBlueBlood + yellowHearts > maxBlueBlood) {
                     player.setAbsorptionAmount((yellowHearts - (maxBlueBlood - currentBlueBlood)) / 2);
                     AttachmentsHandler.setAndSyncBlueBlood(
                         player,
-                        currentData.setBlueBlood(maxBlueBlood)
+                        current.setBlueBlood(maxBlueBlood)
                     );
                 } else {
                     AttachmentsHandler.setAndSyncBlueBlood(
                         player,
-                        currentData.addBlueBlood(yellowHearts)
+                        current.addBlueBlood(yellowHearts)
                     );
                 }
                 event.setResult(MobEffectEvent.Applicable.Result.DO_NOT_APPLY);

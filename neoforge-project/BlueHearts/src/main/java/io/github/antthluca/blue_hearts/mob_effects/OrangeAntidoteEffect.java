@@ -17,14 +17,14 @@ public class OrangeAntidoteEffect extends MobEffect {
     @Override
     public boolean applyEffectTick(ServerLevel serverLevel, LivingEntity entity, int amplifier) {
         if (entity instanceof Player player) {
-            BlueBloodData currentData = AttachmentsHandler.getBlueBlood(player);
-            if (currentData.getBlueBlood() == 0) {
+            BlueBloodData current = AttachmentsHandler.getBlueBlood(player);
+            if (current.getBlueBlood() == 0) {
                 DamageSource magic = player.level().damageSources().magic();
                 player.hurt(magic, 19f);  // Damage 9.5 hearts
             } else {
                 AttachmentsHandler.setAndSyncBlueBlood(
                     player,
-                    currentData
+                    current
                             .setMaxBlueBlood(0)
                             .setBlueBlood(0)
                 );

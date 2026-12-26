@@ -1,6 +1,8 @@
 package io.github.antthluca.blue_hearts.hud;
 
 import io.github.antthluca.blue_hearts.BlueHearts;
+import io.github.antthluca.blue_hearts.handlers.AttachmentsHandler;
+import io.github.antthluca.blue_hearts.serializers.custom.BlueBloodData;
 import net.minecraft.client.DeltaTracker;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.Gui;
@@ -18,7 +20,7 @@ public class BlueBloodHUDOverlay {
     private static final Identifier EMPTY_BLUE_HEART = Identifier.fromNamespaceAndPath(
         BlueHearts.MODID, "textures/hud/empty_blue_heart.png");
 
-    private static void render(GuiGraphicsExtractor gui, DeltaTracker partialTick) {
+    public static void render(GuiGraphicsExtractor gui, DeltaTracker partialTick) {
         Minecraft mc = Minecraft.getInstance();
         if (mc.options.hideGui || mc.gameMode == null) return;
 
@@ -28,9 +30,9 @@ public class BlueBloodHUDOverlay {
         Player player = mc.player;
         if (player == null) return;
 
-        BlueBloodData currentData = player.getData(InitAttachmentTypes.PLAYER_BLUE_BLOOD);
-        float blueBlood = currentData.getBlueBlood();
-        float maxBlueBlood = currentData.getMaxBlueBlood();
+        BlueBloodData current = AttachmentsHandler.getBlueBlood(player);
+        float blueBlood = current.getBlueBlood();
+        float maxBlueBlood = current.getMaxBlueBlood();
         if (maxBlueBlood <= 0) return;
 
         Gui guiObj = mc.gui;

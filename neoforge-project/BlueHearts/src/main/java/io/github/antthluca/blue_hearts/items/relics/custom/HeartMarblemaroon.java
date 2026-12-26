@@ -11,25 +11,25 @@ import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Rarity;
 import net.minecraft.world.item.TooltipFlag;
-import net.minecraft.world.level.Level;
+import net.minecraft.world.item.component.TooltipDisplay;
 import top.theillusivec4.curios.api.SlotContext;
 import top.theillusivec4.curios.api.type.capability.ICurioItem;
 
-import java.util.List;
+import java.util.function.Consumer;
 
 public class HeartMarblemaroon extends Item implements ICurioItem {
     public static final int CONVERSION_HEARTS = 10;
 
-    public HeartMarblemaroon() {
-        super(new Properties()
+    public HeartMarblemaroon(Properties props) {
+        super(props
                 .stacksTo(1)
                 .rarity(Rarity.EPIC));
     }
 
     @Override
-    public void appendHoverText(ItemStack itemStack, Level level, List<Component> tooltip, TooltipFlag flagIn) {
-        super.appendHoverText(itemStack, level, tooltip, flagIn);
-        ItemTooltipHandler.addLoreAndEffects(InitItems.HEART_MARBLEMAROON.get().getDescriptionId(), 1, tooltip);
+    public void appendHoverText(ItemStack itemStack, TooltipContext ctx, TooltipDisplay display, Consumer<Component> builder, TooltipFlag flag) {
+        super.appendHoverText(itemStack, ctx, display, builder, flag);
+        ItemTooltipHandler.addLoreAndEffects(InitItems.HEART_MARBLEMAROON.get().getDescriptionId(), 1, builder);
     }
 
     @Override
@@ -47,9 +47,7 @@ public class HeartMarblemaroon extends Item implements ICurioItem {
         if (CurioItemsHandler.hasCurio(context.entity(), InitItems.HEART_MARBLEMAROON.get())) return false;
         if (!(context.entity() instanceof Player player)) return false;
 
-        return AttachmentsHandler.getBlueBlood(player)
-                .map(bb -> bb.getMaxBlueBlood() > 0)
-                .orElse(false);
+        return AttachmentsHandler.getBlueBlood(player).getMaxBlueBlood() > 0;
     }
 
     @Override
@@ -57,10 +55,12 @@ public class HeartMarblemaroon extends Item implements ICurioItem {
         ICurioItem.super.onEquip(slotContext, prevStack, stack);
 
         if (slotContext.entity() instanceof Player player) {
-            AttachmentsHandler.setAndSyncBlueBlood(player, bb -> {
-                bb.addMaxBlueBlood(CONVERSION_HEARTS, player);
-                bb.addBlueBlood(CONVERSION_HEARTS);
-            });
+            AttachmentsHandler.setAndSyncBlueBlood(
+                player,
+                AttachmentsHandler.getBlueBlood(player)
+                        .addMaxBlueBlood(CONVERSION_HEARTS, player)
+                        .addBlueBlood(CONVERSION_HEARTS)
+            );
         }
     }
 
@@ -69,10 +69,12 @@ public class HeartMarblemaroon extends Item implements ICurioItem {
         ICurioItem.super.onUnequip(slotContext, newStack, stack);
 
         if (slotContext.entity() instanceof Player player) {
-            AttachmentsHandler.setAndSyncBlueBlood(player, bb -> {
-                bb.subMaxBlueBlood(CONVERSION_HEARTS);
-                bb.subBlueBlood(CONVERSION_HEARTS);
-            });
+            AttachmentsHandler.setAndSyncBlueBlood(
+                player,
+                AttachmentsHandler.getBlueBlood(player)
+                        .subMaxBlueBlood(CONVERSION_HEARTS)
+                        .subBlueBlood(CONVERSION_HEARTS)
+            );
         }
     }
 }

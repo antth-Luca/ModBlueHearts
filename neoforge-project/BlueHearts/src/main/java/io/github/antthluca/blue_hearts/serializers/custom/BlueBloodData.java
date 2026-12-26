@@ -16,8 +16,8 @@ public record BlueBloodData(float current, float current_max) {
 
     public static final MapCodec<BlueBloodData> MAP_CODEC = RecordCodecBuilder.mapCodec(instance ->
             instance.group(
-                    Codec.FLOAT.fieldOf("current").forGetter(BlueBloodData::current),
-                    Codec.FLOAT.fieldOf("current_max").forGetter(BlueBloodData::current_max)
+                Codec.FLOAT.fieldOf("current").forGetter(BlueBloodData::current),
+                Codec.FLOAT.fieldOf("current_max").forGetter(BlueBloodData::current_max)
             ).apply(instance, BlueBloodData::new)
     );
 
@@ -58,8 +58,8 @@ public record BlueBloodData(float current, float current_max) {
     public BlueBloodData addBlueBlood(float add) {
         if (add > 0) {
             return new BlueBloodData(
-                    Math.min(current + add, current_max),
-                    current_max
+                Math.min(current + add, current_max),
+                current_max
             );
         }
 
@@ -69,8 +69,8 @@ public record BlueBloodData(float current, float current_max) {
     public BlueBloodData subBlueBlood(float sub) {
         if (sub > 0) {
             return new BlueBloodData(
-                    Math.max(current - sub, MIN_BLUE_BLOOD),
-                    current_max
+                Math.max(current - sub, MIN_BLUE_BLOOD),
+                current_max
             );
         }
 
@@ -80,11 +80,11 @@ public record BlueBloodData(float current, float current_max) {
     public BlueBloodData setBlueBlood(float set) {
         if (set >= 0) {
             return new BlueBloodData(
-                    Math.max(
-                            MIN_BLUE_BLOOD,
-                            Math.min(set, current_max)
-                    ),
-                    current_max
+                Math.max(
+                    MIN_BLUE_BLOOD,
+                    Math.min(set, current_max)
+                ),
+                current_max
             );
         }
 
@@ -103,8 +103,8 @@ public record BlueBloodData(float current, float current_max) {
     public BlueBloodData addMaxBlueBlood(float add, Player player) {
         if (add > 0) {
             return new BlueBloodData(
-                    current,
-                    Math.min(current_max + add, getGlobalMaxBlueBlood(player))
+                current,
+                Math.min(current_max + add, getGlobalMaxBlueBlood(player))
             );
         }
 
@@ -118,8 +118,8 @@ public record BlueBloodData(float current, float current_max) {
     public BlueBloodData subMaxBlueBlood(float sub) {
         if (sub > 0) {
             return new BlueBloodData(
-                    current,
-                    Math.max(current_max - sub, MIN_BLUE_BLOOD)
+                current,
+                Math.max(current_max - sub, MIN_BLUE_BLOOD)
             );
         }
 
@@ -129,11 +129,11 @@ public record BlueBloodData(float current, float current_max) {
     public BlueBloodData setMaxBlueBlood(float set, Player player) {
         if (set >= 0) {
             return new BlueBloodData(
-                    current,
-                    Math.max(
-                            MIN_BLUE_BLOOD,
-                            Math.min(set, getGlobalMaxBlueBlood(player))
-                    )
+                current,
+                Math.max(
+                    MIN_BLUE_BLOOD,
+                    Math.min(set, getGlobalMaxBlueBlood(player))
+                )
             );
         }
 

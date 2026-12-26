@@ -10,15 +10,15 @@ import net.minecraft.world.item.Rarity;
 import net.minecraft.world.level.Level;
 
 public class BlueBloodPotion extends ItemBasePotion {
-    public BlueBloodPotion() {
-        super(setDefaultProperties(new Properties())
+    public BlueBloodPotion(Properties props) {
+        super(setDefaultProperties(props)
                 .rarity(Rarity.RARE));
     }
 
     @Override
     public void onConsumed(Level worldIn, Player player, ItemStack potion) {
         if (player instanceof ServerPlayer) {
-            player.addEffect(new MobEffectInstance(InitMobEffects.BLUE_BLOOD.get(), 1, 0));
+            player.addEffect(new MobEffectInstance(InitMobEffects.BLUE_BLOOD, 1, 0));
         }
     }
 }

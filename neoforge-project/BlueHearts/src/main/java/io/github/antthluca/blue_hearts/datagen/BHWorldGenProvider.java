@@ -7,10 +7,10 @@ import io.github.antthluca.blue_hearts.tags.BHTags;
 import net.minecraft.core.*;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.data.PackOutput;
-import net.minecraft.data.worldgen.BootstapContext;
+import net.minecraft.data.worldgen.BootstrapContext;
+import net.minecraft.resources.Identifier;
 import net.minecraft.resources.ResourceKey;
-import net.minecraft.resources.ResourceLocation;
-import net.minecraft.util.random.SimpleWeightedRandomList;
+import net.minecraft.util.random.WeightedList;
 import net.minecraft.world.level.biome.Biomes;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockState;
@@ -22,10 +22,10 @@ import net.minecraft.world.level.levelgen.feature.Feature;
 import net.minecraft.world.level.levelgen.feature.configurations.SimpleBlockConfiguration;
 import net.minecraft.world.level.levelgen.feature.stateproviders.WeightedStateProvider;
 import net.minecraft.world.level.levelgen.placement.*;
-import net.minecraftforge.common.data.DatapackBuiltinEntriesProvider;
-import net.minecraftforge.common.world.BiomeModifier;
-import net.minecraftforge.common.world.ForgeBiomeModifiers;
-import net.minecraftforge.registries.ForgeRegistries;
+import net.neoforged.neoforge.common.data.DatapackBuiltinEntriesProvider;
+import net.neoforged.neoforge.common.world.BiomeModifier;
+import net.neoforged.neoforge.common.world.BiomeModifiers;
+import net.neoforged.neoforge.registries.NeoForgeRegistries;
 
 import java.util.List;
 import java.util.Set;
@@ -35,9 +35,9 @@ public class BHWorldGenProvider extends DatapackBuiltinEntriesProvider {
     private static final RegistrySetBuilder BUILDER = new RegistrySetBuilder()
             .add(Registries.CONFIGURED_FEATURE, BHWorldGenProvider::bootstrapConfigured)
             .add(Registries.PLACED_FEATURE, BHWorldGenProvider::bootstrapPlaced)
-            .add(ForgeRegistries.Keys.BIOME_MODIFIERS, BHWorldGenProvider::bootstrapModifier);
+            .add(NeoForgeRegistries.Keys.BIOME_MODIFIERS, BHWorldGenProvider::bootstrapModifier);
 
-    public static final ResourceLocation vitalBushKey = ResourceLocation.fromNamespaceAndPath(
+    public static final Identifier vitalBushKey = Identifier.fromNamespaceAndPath(
         BlueHearts.MODID, "vital_bush");
     public static final ResourceKey<ConfiguredFeature<?, ?>> VITAL_BUSH_CONFIGURED =
             ResourceKey.create(
@@ -51,7 +51,7 @@ public class BHWorldGenProvider extends DatapackBuiltinEntriesProvider {
     );
     public static final ResourceKey<BiomeModifier> VITAL_BUSH_BIOME_MODIFIER =
             ResourceKey.create(
-                    ForgeRegistries.Keys.BIOME_MODIFIERS,
+                    NeoForgeRegistries.Keys.BIOME_MODIFIERS,
                     vitalBushKey
     );
 
@@ -60,9 +60,9 @@ public class BHWorldGenProvider extends DatapackBuiltinEntriesProvider {
     }
 
     // Configured Features
-    public static void bootstrapConfigured(BootstapContext<ConfiguredFeature<?, ?>> ctx) {
+    public static void bootstrapConfigured(BootstrapContext<ConfiguredFeature<?, ?>> ctx) {
         BlockState baseState = InitBlocks.VITAL_BUSH.get().defaultBlockState();
-        SimpleWeightedRandomList.Builder<BlockState> stateList = SimpleWeightedRandomList.builder();
+        WeightedList.Builder<BlockState> stateList = WeightedList.builder();
         stateList.add(baseState.setValue(VitalBushBlock.AGE, 0), 35);
         stateList.add(baseState.setValue(VitalBushBlock.AGE, 1), 35);
         stateList.add(baseState.setValue(VitalBushBlock.AGE, 2), 25);
@@ -75,7 +75,7 @@ public class BHWorldGenProvider extends DatapackBuiltinEntriesProvider {
     }
 
     // Placed Features
-    public static void bootstrapPlaced(BootstapContext<PlacedFeature> ctx) {
+    public static void bootstrapPlaced(BootstrapContext<PlacedFeature> ctx) {
         HolderGetter<ConfiguredFeature<?, ?>> configuredFeatures = ctx.lookup(Registries.CONFIGURED_FEATURE);
 
         ctx.register(VITAL_BUSH_PLACED, new PlacedFeature(
@@ -105,11 +105,11 @@ public class BHWorldGenProvider extends DatapackBuiltinEntriesProvider {
     }
 
     // Biome Modifiers
-    public static void bootstrapModifier(BootstapContext<BiomeModifier> ctx) {
+    public static void bootstrapModifier(BootstrapContext<BiomeModifier> ctx) {
         HolderGetter<PlacedFeature> placedFeatures = ctx.lookup(Registries.PLACED_FEATURE);
         HolderGetter<net.minecraft.world.level.biome.Biome> biomes = ctx.lookup(Registries.BIOME);
 
-        ctx.register(VITAL_BUSH_BIOME_MODIFIER, new ForgeBiomeModifiers.AddFeaturesBiomeModifier(
+        ctx.register(VITAL_BUSH_BIOME_MODIFIER, new BiomeModifiers.AddFeaturesBiomeModifier(
             HolderSet.direct(biomes.getOrThrow(Biomes.LUSH_CAVES)),
             HolderSet.direct(placedFeatures.getOrThrow(VITAL_BUSH_PLACED)),
             GenerationStep.Decoration.VEGETAL_DECORATION

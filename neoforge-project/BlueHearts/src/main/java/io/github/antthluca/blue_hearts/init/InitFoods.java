@@ -34,19 +34,19 @@ public class InitFoods {
     private static final Consumable LAZULI_APPLE_CONSUMABLE = Consumables.defaultFood()
             .onConsume(new ApplyStatusEffectsConsumeEffect(List.of(
                 new MobEffectInstance(
-                    MobEffects.ABSORPTION, 1800, 1 // Absorção II por 1:30
+                    MobEffects.ABSORPTION, 1800, 1 // Absorption II - 1:30
                 ),
                 new MobEffectInstance(
-                    MobEffects.REGENERATION, 200, 1 // Regeneração II por 0:10
+                    MobEffects.REGENERATION, 200, 1 // Regeneration II - 0:10
                 ),
                 new MobEffectInstance(
-                    MobEffects.INSTANT_HEALTH, 1, 2 // Cura III
+                    MobEffects.INSTANT_HEALTH, 1, 2 // Instant Health III
                 ),
                 new MobEffectInstance(
-                    MobEffects.STRENGTH, 1200, 0 // Força por 1:00
+                    MobEffects.STRENGTH, 1200, 0 // Strength - 1:00
                 ),
                 new MobEffectInstance(
-                    MobEffects.SPEED, 1200, 0 // Velocidade por 1:00
+                    MobEffects.SPEED, 1200, 0 // Speed - 1:00
                 )
             ))).build();
 

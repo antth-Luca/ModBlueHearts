@@ -7,7 +7,7 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.MutableComponent;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.InteractionHand;
-import net.minecraft.world.InteractionResultHolder;
+import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.*;
@@ -37,7 +37,7 @@ public class ItemBasePotion extends Item {
     /* Métodos da funcionalidade base */
 
     @Override
-    public void onCraftedBy(ItemStack itemStack, Level level, Player player) {
+    public void onCraftedBy(ItemStack itemStack, Player player) {
         // Existencial void
     }
 
@@ -108,21 +108,21 @@ public class ItemBasePotion extends Item {
     }
 
     @Override
-    public int getUseDuration(ItemStack p_41454_) {
+    public int getUseDuration(ItemStack stack, LivingEntity entity) {
         return 32;
     }
 
     @Override
-    public UseAnim getUseAnimation(ItemStack p_41452_) {
-        return UseAnim.DRINK;
+    public ItemUseAnimation getUseAnimation(ItemStack itemStack) {
+        return ItemUseAnimation.DRINK;
     }
 
-    public InteractionResultHolder<ItemStack> use(Level level, Player player, InteractionHand hand) {
+    public InteractionResult use(Level level, Player player, InteractionHand hand) {
         if (this.canDrink(level, player, player.getItemInHand(hand))) {
             player.startUsingItem(hand);
             return super.use(level, player, hand);
         } else {
-            return InteractionResultHolder.pass(player.getItemInHand(hand));
+            return InteractionResult.PASS;
         }
     }
 

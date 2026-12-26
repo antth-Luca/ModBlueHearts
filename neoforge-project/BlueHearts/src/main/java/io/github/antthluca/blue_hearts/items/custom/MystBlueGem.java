@@ -6,43 +6,43 @@ import io.github.antthluca.blue_hearts.init.InitMobEffects;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
-import net.minecraft.world.InteractionResultHolder;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.TooltipFlag;
+import net.minecraft.world.item.component.TooltipDisplay;
 import net.minecraft.world.item.context.UseOnContext;
 import net.minecraft.world.level.Level;
 
-import java.util.List;
+import java.util.function.Consumer;
 
 public class MystBlueGem extends Item {
-    public MystBlueGem() {
-        super(new Properties()
+    public MystBlueGem(Properties props) {
+        super(props
                 .stacksTo(1));
     }
 
     @Override
-    public void appendHoverText(ItemStack itemStack, Level level, List<Component> tooltip, TooltipFlag flagIn) {
-        super.appendHoverText(itemStack, level, tooltip, flagIn);
-        ItemTooltipHandler.addLore(InitItems.MYST_BLUE_GEM.get().getDescriptionId(), tooltip);
+    public void appendHoverText(ItemStack itemStack, TooltipContext ctx, TooltipDisplay display, Consumer<Component> builder, TooltipFlag flag) {
+        super.appendHoverText(itemStack, ctx, display, builder, flag);
+        ItemTooltipHandler.addLore(InitItems.MYST_BLUE_GEM.get().getDescriptionId(), builder);
     }
 
     @Override
-    public InteractionResultHolder<ItemStack> use(Level level, Player player, InteractionHand hand) {
+    public InteractionResult use(Level level, Player player, InteractionHand hand) {
         if (!level.isClientSide()) {
-            player.addEffect(new MobEffectInstance(InitMobEffects.CRYING_CHARM.get(), -1, 0));
-            return InteractionResultHolder.success(player.getItemInHand(hand));
+            player.addEffect(new MobEffectInstance(InitMobEffects.CRYING_CHARM, -1, 0));
+            return InteractionResult.SUCCESS;
         }
 
-        return InteractionResultHolder.pass(player.getItemInHand(hand));
+        return InteractionResult.PASS;
     }
 
     @Override
     public InteractionResult useOn(UseOnContext ctx) {
         if (!ctx.getLevel().isClientSide()) {
-            ctx.getPlayer().addEffect(new MobEffectInstance(InitMobEffects.CRYING_CHARM.get(), -1, 0));
+            ctx.getPlayer().addEffect(new MobEffectInstance(InitMobEffects.CRYING_CHARM, -1, 0));
             return InteractionResult.SUCCESS;
         }
 

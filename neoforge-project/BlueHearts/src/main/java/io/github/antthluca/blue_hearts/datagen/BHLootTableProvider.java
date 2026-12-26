@@ -3,7 +3,8 @@ package io.github.antthluca.blue_hearts.datagen;
 import io.github.antthluca.blue_hearts.blocks.custom.VitalBushBlock;
 import io.github.antthluca.blue_hearts.init.InitBlocks;
 import io.github.antthluca.blue_hearts.init.InitFoods;
-import net.minecraft.advancements.critereon.StatePropertiesPredicate;
+import net.minecraft.advancements.criterion.StatePropertiesPredicate;
+import net.minecraft.core.HolderLookup;
 import net.minecraft.data.PackOutput;
 import net.minecraft.data.loot.BlockLootSubProvider;
 import net.minecraft.data.loot.LootTableProvider;
@@ -15,19 +16,19 @@ import net.minecraft.world.level.storage.loot.entries.LootItem;
 import net.minecraft.world.level.storage.loot.parameters.LootContextParamSets;
 import net.minecraft.world.level.storage.loot.predicates.LootItemBlockStatePropertyCondition;
 import net.minecraft.world.level.storage.loot.providers.number.ConstantValue;
-import net.minecraftforge.registries.RegistryObject;
 
 import java.util.List;
 import java.util.Set;
+import java.util.concurrent.CompletableFuture;
 
 public class BHLootTableProvider extends LootTableProvider {
-    public BHLootTableProvider(PackOutput output) {
-        super(output, Set.of(), List.of(new SubProviderEntry(BHBlockLoot::new, LootContextParamSets.BLOCK)));
+    public BHLootTableProvider(PackOutput output, CompletableFuture<HolderLookup.Provider> registries) {
+        super(output, Set.of(), List.of(new SubProviderEntry(BHBlockLoot::new, LootContextParamSets.BLOCK)), registries);
     }
 
     public static final class BHBlockLoot extends BlockLootSubProvider {
-        public BHBlockLoot() {
-            super(Set.of(), FeatureFlags.REGISTRY.allFlags());
+        public BHBlockLoot(HolderLookup.Provider registries) {
+            super(Set.of(), FeatureFlags.REGISTRY.allFlags(), registries);
         }
 
         @Override
@@ -44,7 +45,7 @@ public class BHLootTableProvider extends LootTableProvider {
         @Override
         protected Iterable<Block> getKnownBlocks() {
             return InitBlocks.BLOCKS.getEntries().stream()
-                    .map(RegistryObject::get)
+                    .map(entry -> (Block) entry.value())
                     .toList();
         }
     }
