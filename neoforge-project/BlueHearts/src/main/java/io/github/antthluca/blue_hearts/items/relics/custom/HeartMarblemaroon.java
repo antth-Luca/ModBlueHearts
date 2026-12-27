@@ -44,8 +44,8 @@ public class HeartMarblemaroon extends Item implements ICurioItem {
     @Override
     public boolean canEquip(SlotContext context, ItemStack stack) {
         if (!ICurioItem.super.canEquip(context, stack)) return false;
-        if (CurioItemsHandler.hasCurio(context.entity(), InitItems.HEART_MARBLEMAROON.get())) return false;
         if (!(context.entity() instanceof Player player)) return false;
+        if (CurioItemsHandler.hasOtherCurio(context.entity(), stack)) return false;
 
         return AttachmentsHandler.getBlueBlood(player).getMaxBlueBlood() > 0;
     }

@@ -33,6 +33,6 @@ public class PetrifiedBlueBlood extends Item implements ICurioItem {
     @Override
     public boolean canEquip(SlotContext context, ItemStack stack) {
         return ICurioItem.super.canEquip(context, stack)
-                && !CurioItemsHandler.hasCurio(context.entity(), InitItems.PETRIFIED_BLUE_BLOOD.get());
+                && !CurioItemsHandler.hasOtherCurio(context.entity(), stack);
     }
 }

@@ -56,6 +56,6 @@ public class CryingCharm extends Item implements ICurioItem {
     @Override
     public boolean canEquip(SlotContext context, ItemStack stack) {
         return ICurioItem.super.canEquip(context, stack)
-                && !CurioItemsHandler.hasCurio(context.entity(), InitItems.CRYING_CHARM.get());
+                && !CurioItemsHandler.hasOtherCurio(context.entity(), stack);
     }
 }

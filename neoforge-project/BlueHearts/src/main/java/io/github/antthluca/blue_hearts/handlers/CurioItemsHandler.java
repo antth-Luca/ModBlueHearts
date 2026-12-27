@@ -19,6 +19,14 @@ public class CurioItemsHandler {
                 .orElse(false);
     }
 
+    public static boolean hasOtherCurio(final LivingEntity entity, final ItemStack curio) {
+        return CuriosApi.getCuriosInventory(entity)
+                .map(inv -> inv.findFirstCurio(curio.getItem())
+                        .map(result -> result.stack() != curio)
+                        .orElse(false))
+                .orElse(false);
+    }
+
     public static ItemStack removeCurio(final LivingEntity entity, final Item curio) {
         Optional<ICuriosItemHandler> curiosHandler = CuriosApi.getCuriosInventory(entity);
         if (curiosHandler.isEmpty()) return ItemStack.EMPTY;

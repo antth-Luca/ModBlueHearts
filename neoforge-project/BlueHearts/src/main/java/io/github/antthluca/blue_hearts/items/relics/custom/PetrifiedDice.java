@@ -32,6 +32,6 @@ public class PetrifiedDice extends Item implements ICurioItem {
     @Override
     public boolean canEquip(SlotContext context, ItemStack stack) {
         return ICurioItem.super.canEquip(context, stack)
-                && !CurioItemsHandler.hasCurio(context.entity(), InitItems.PETRIFIED_DICE.get());
+                && !CurioItemsHandler.hasOtherCurio(context.entity(), stack);
     }
 }
