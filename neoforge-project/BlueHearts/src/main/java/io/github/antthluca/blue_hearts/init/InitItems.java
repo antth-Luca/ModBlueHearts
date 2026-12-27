@@ -7,6 +7,7 @@ import io.github.antthluca.blue_hearts.items.potions.custom.OrangeAntidotePotion
 import io.github.antthluca.blue_hearts.items.relics.custom.CryingCharm;
 import io.github.antthluca.blue_hearts.items.relics.custom.HeartMarblemaroon;
 import io.github.antthluca.blue_hearts.items.relics.custom.PetrifiedBlueBlood;
+import io.github.antthluca.blue_hearts.items.relics.custom.PetrifiedDice;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.SpawnEggItem;
 import net.neoforged.neoforge.registries.DeferredItem;
@@ -34,6 +35,9 @@ public class InitItems {
 
     public static final DeferredItem<Item> HEART_MARBLEMAROON = ITEMS.registerItem(
         "heart_marblemaroon", HeartMarblemaroon::new);
+
+    public static final DeferredItem<Item> PETRIFIED_DICE = ITEMS.registerItem(
+        "petrified_dice", PetrifiedDice::new);
 
     // Potions
     public static final DeferredItem<Item> BLUE_BLOOD_POTION = ITEMS.registerItem(

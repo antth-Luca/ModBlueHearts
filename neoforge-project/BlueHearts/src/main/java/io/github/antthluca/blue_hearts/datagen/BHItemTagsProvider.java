@@ -20,6 +20,7 @@ public class BHItemTagsProvider extends ItemTagsProvider {
         tag(CuriosTags.CHARM)
                 .add(InitItems.CRYING_CHARM.get())
                 .add(InitItems.PETRIFIED_BLUE_BLOOD.get())
-                .add(InitItems.HEART_MARBLEMAROON.get());
+                .add(InitItems.HEART_MARBLEMAROON.get())
+                .add(InitItems.PETRIFIED_DICE.get());
     }
 }

@@ -1,0 +1,35 @@
+package io.github.antthluca.blue_hearts.items.relics.custom;
+
+import io.github.antthluca.blue_hearts.handlers.CurioItemsHandler;
+import io.github.antthluca.blue_hearts.handlers.ItemTooltipHandler;
+import io.github.antthluca.blue_hearts.init.InitItems;
+import net.minecraft.network.chat.Component;
+import net.minecraft.world.item.Item;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Rarity;
+import net.minecraft.world.item.TooltipFlag;
+import net.minecraft.world.item.component.TooltipDisplay;
+import top.theillusivec4.curios.api.SlotContext;
+import top.theillusivec4.curios.api.type.capability.ICurioItem;
+
+import java.util.function.Consumer;
+
+public class PetrifiedDice extends Item implements ICurioItem {
+    public PetrifiedDice(Properties props) {
+        super(props
+                .stacksTo(1)
+                .rarity(Rarity.RARE));
+    }
+
+    @Override
+    public void appendHoverText(ItemStack itemStack, TooltipContext ctx, TooltipDisplay display, Consumer<Component> builder, TooltipFlag flag) {
+        super.appendHoverText(itemStack, ctx, display, builder, flag);
+        ItemTooltipHandler.addLoreAndEffects(InitItems.PETRIFIED_DICE.get().getDescriptionId(), 3, builder);
+    }
+
+    @Override
+    public boolean canEquip(SlotContext context, ItemStack stack) {
+        return ICurioItem.super.canEquip(context, stack)
+                && !CurioItemsHandler.hasCurio(context.entity(), InitItems.PETRIFIED_DICE.get());
+    }
+}

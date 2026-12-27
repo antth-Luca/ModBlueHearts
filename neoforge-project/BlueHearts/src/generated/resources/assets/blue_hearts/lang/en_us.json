@@ -33,6 +33,11 @@
   "item.blue_hearts.petrified_blue_blood": "Petrified Blue Blood",
   "item.blue_hearts.petrified_blue_blood.ability1": "When you take damage to your blue hearts, you gain 6 armor.",
   "item.blue_hearts.petrified_blue_blood.lore": "This drop of petrified Blue Blood protects its kind.",
+  "item.blue_hearts.petrified_dice": "Petrified Dice",
+  "item.blue_hearts.petrified_dice.ability1": "When you take non-critical hits, there is a 30% chance of ignoring them.",
+  "item.blue_hearts.petrified_dice.ability2": "However, critical hits deal double damage.",
+  "item.blue_hearts.petrified_dice.ability3": "And when it takes fatal damage, the Dice shatters and the bearer gets a second chance.",
+  "item.blue_hearts.petrified_dice.lore": "This dice made of petrified Blue Blood, offers protection to its bearer in exchange for something.",
   "item.blue_hearts.vital_sap": "Vital Sap",
   "itemGroup.blue_hearts": "Blue Hearts"
 }

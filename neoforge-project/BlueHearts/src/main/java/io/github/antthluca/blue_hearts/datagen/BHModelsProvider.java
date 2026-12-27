@@ -33,6 +33,7 @@ public class BHModelsProvider extends ModelProvider {
         itemModels.generateFlatItem(InitItems.CRYING_CHARM.get(), ModelTemplates.FLAT_ITEM);
         itemModels.generateFlatItem(InitItems.PETRIFIED_BLUE_BLOOD.get(), ModelTemplates.FLAT_ITEM);
         itemModels.generateFlatItem(InitItems.HEART_MARBLEMAROON.get(), ModelTemplates.FLAT_ITEM);
+        itemModels.generateFlatItem(InitItems.PETRIFIED_DICE.get(), ModelTemplates.FLAT_ITEM);
         itemModels.generateFlatItem(InitItems.BLUE_BLOOD_POTION.get(), ModelTemplates.FLAT_ITEM);
         itemModels.generateFlatItem(InitItems.ORANGE_ANTIDOTE_POTION.get(), ModelTemplates.FLAT_ITEM);
         itemModels.generateFlatItem(InitItems.AZALEEPER_SPAWN_EGG.get(), ModelTemplates.FLAT_ITEM);
