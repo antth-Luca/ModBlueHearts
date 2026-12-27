@@ -102,6 +102,18 @@ public class BHRecipesProvider extends RecipeProvider {
                 .unlockedBy("has_diamond", has(Items.DIAMOND))
                 .unlockedBy("has_bone_block", has(Items.BONE_BLOCK))
                 .save(this.output);
+
+        shapeless(RecipeCategory.MISC, InitItems.PETRIFIED_DICE.get())
+                .requires(Items.RABBIT_FOOT)
+                .requires(InitItems.BLUE_BLOOD_POTION.get())
+                .requires(Items.DIAMOND_BLOCK)
+                .requires(Items.BONE_BLOCK)
+                .requires(Items.BONE_BLOCK)
+                .unlockedBy("has_rabbit_foot", has(Items.RABBIT_FOOT))
+                .unlockedBy("has_blue_blood", has(InitItems.BLUE_BLOOD_POTION.get()))
+                .unlockedBy("has_diamond_block", has(Items.DIAMOND_BLOCK))
+                .unlockedBy("has_bone_block", has(Items.BONE_BLOCK))
+                .save(this.output);
     }
 
     public static class Runner extends RecipeProvider.Runner {

@@ -1,0 +1,14 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "minecraft:rabbit_foot",
+    "blue_hearts:blue_blood_potion",
+    "minecraft:diamond_block",
+    "minecraft:bone_block",
+    "minecraft:bone_block"
+  ],
+  "result": {
+    "id": "blue_hearts:petrified_dice"
+  }
+}

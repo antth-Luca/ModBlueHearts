@@ -45,7 +45,7 @@ public class BHLanguageProvider extends LanguagesProvider {
         addItemLore(InitItems.PETRIFIED_BLUE_BLOOD.get(), "This drop of petrified Blue Blood protects its kind.", "Essa gota de Sangue Azul petrificada protege seus semelhantes.");
         addItemAbilities(InitItems.PETRIFIED_BLUE_BLOOD.get(), new String[]{"When you take damage to your blue hearts, you gain 6 armor.", "Quando sofrer dano nos corações azuis, receba 6 de armadura."});
         addItem(InitItems.PETRIFIED_DICE.get(), "Petrified Dice", "Dado Petrificado");
-        addItemLore(InitItems.PETRIFIED_DICE.get(), "This dice made of petrified Blue Blood, offers protection to its bearer in exchange for something.", "Esse dado feito de Sangue Azul petrificado barganha proteção com seu portador.");
+        addItemLore(InitItems.PETRIFIED_DICE.get(), "This dice made of petrified Blue Blood, offers protection to its bearer in exchange for something.\n[feat. my friend Miguel Marchetto Borim]", "Esse dado feito de Sangue Azul petrificado barganha proteção com seu portador.\n[part. do meu amigo Miguel Marchetto Borim]");
         addItemAbilities(InitItems.PETRIFIED_DICE.get(),
             new String[]{"When you take non-critical hits, there is a 30% chance of ignoring them.", "Ao sofrer acertos não-críticos, há uma chance de 30% de ignorá-los."},
             new String[]{"However, critical hits deal double damage.", "Mas, acertos críticos causam o dobro de dano."},

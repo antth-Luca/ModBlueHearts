@@ -37,7 +37,7 @@
   "item.blue_hearts.petrified_dice.ability1": "Ao sofrer acertos não-críticos, há uma chance de 30% de ignorá-los.",
   "item.blue_hearts.petrified_dice.ability2": "Mas, acertos críticos causam o dobro de dano.",
   "item.blue_hearts.petrified_dice.ability3": "E ao receber um dano fatal, o Dado se quebra e o portador recebe uma segunda chance.",
-  "item.blue_hearts.petrified_dice.lore": "Esse dado feito de Sangue Azul petrificado barganha proteção com seu portador.",
+  "item.blue_hearts.petrified_dice.lore": "Esse dado feito de Sangue Azul petrificado barganha proteção com seu portador.\n[part. do meu amigo Miguel Marchetto Borim]",
   "item.blue_hearts.vital_sap": "Seiva Vital",
   "itemGroup.blue_hearts": "Blue Hearts"
 }

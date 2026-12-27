@@ -15,6 +15,8 @@ import top.theillusivec4.curios.api.type.capability.ICurioItem;
 import java.util.function.Consumer;
 
 public class PetrifiedDice extends Item implements ICurioItem {
+    public static final float DODGE_CHANCE = .3F;
+
     public PetrifiedDice(Properties props) {
         super(props
                 .stacksTo(1)
