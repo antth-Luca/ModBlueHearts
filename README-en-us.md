@@ -1,4 +1,4 @@
-![Blue Hearts Logo](https://github.com/antth-Luca/ModBlueHearts/blob/v3.2-mc26.1.2/neoforge-project/BlueHearts/src/main/resources/logo.png)
+![Blue Hearts Logo](https://github.com/antth-Luca/ModBlueHearts/blob/v4.0-mc26.1.2/neoforge-project/BlueHearts/src/main/resources/logo.png)
  
  # Repository: ModBlueHearts
 
@@ -7,7 +7,7 @@ This repository houses the mod NeoForge “Blue Hearts” for Minecraft. Blue he
 I've always wanted to create a mod for Minecraft and I'm very creative, but everything has to start somehow. Taking advantage of my need to master Java, I created my first simple mod!
 
 ## License
-This project is under license. [See license](https://github.com/antth-Luca/ModBlueHearts/blob/v3.2-mc26.1.2/LICENSE-en-us).
+This project is under license. [See license](https://github.com/antth-Luca/ModBlueHearts/blob/v4.0-mc26.1.2/LICENSE-en-us).
 
 ## Minecraft versions supported
 * 26.1 - 26.1.2;
@@ -17,8 +17,13 @@ This project is under license. [See license](https://github.com/antth-Luca/ModBl
 * 1.18 - 1.18.2.
 
 ## Version features:
+* v.4.0:
+    * Fix: No longer drain blue hearts bar, because after blocking damage with relics or Blue Hearts grants 0.5 seconds of invincibility, just like in Vanilla. This prevents Cactus, Lava, Slime mob and other sources from draining blue hearts.
+    * Fix: Relics are no longer unequipped when you re-enter in the world.
+    * Petrified Dice: This item can be equipped in the “charm” slot of the Curios, and doing so grants 30% chance to dodge non-critical hits, but doubles the damage from critical hits taken.
+    * Azaleeper: This mob classified as a monster, spawns on the ceiling of the Lush Caves and waits patiently for a target to pass beneath it and then... Whoosh, boom!
 * v.3.2:
-    * Conversion of assets and data created manually in Datagen;
+    * Conversion of assets and data created manually in Datagen.
     * Improvements to tooltips (text and unification in Handler).
 * v.3.1:
     * Fix: The Blue Blood Potion and Orange Antidote Potion play the “DRINK” sound when consumed.
